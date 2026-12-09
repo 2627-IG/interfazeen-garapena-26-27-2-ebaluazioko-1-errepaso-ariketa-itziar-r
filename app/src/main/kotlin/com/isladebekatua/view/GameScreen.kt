@@ -1,0 +1,105 @@
+package com.isladebekatua.view
+
+import androidx.compose.runtime.*
+import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.isladebekatua.viewmodel.GameViewModel
+import com.isladebekatua.model.GameModels.GameState
+import com.isladebekatua.model.GameModels.Tile
+
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GameScreen(state:GameState, vm: GameViewModel = viewModel()) {
+
+    GameBody(state, vm)
+
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GameTopBar(navController: NavController) {
+    //TO DO: Gehitu beharrezkoa nabigazio barran
+
+    /*TO DO: Pertsonalizatu kolore hau gure estiloaren arabera
+    colors = TopAppBarDefaults.mediumTopAppBarColors(
+        containerColor = Color(0xFF4CAF50),
+        titleContentColor = Color.White
+)
+)*/
+}
+
+
+@Composable
+fun GameBottomBar(state: GameState) {
+    BottomAppBar(
+        containerColor = Color(0xFF81C784) //TO DO: Aldatu kolorea gure gaia kontuan hartuta pertsonalizatutako baten alde
+    ) {
+
+        //TO DO: Gehitu altxorren kontagailua eta ur-mailaren kontagailua, viewModel-ean kalkulatzen dena;
+        //gehitu modifier bat 8.dp paddingarekin
+
+    }
+}
+
+@Composable
+fun RestartButton(vm: GameViewModel) {
+    //TO DO: Sortu floating action button-a (gehitu ikono bat) eta egin jokoak berrabiaraztea gainean klik egiterakoan,
+    // gogoratu funtzionalitate hori jadanik programatuta dagoela.
+
+}
+
+@Composable
+fun GameBody(state: GameState, vm: GameViewModel) {
+    //TO DO: Pentsatu egitura egokia leihoa muntatzeko.
+    //Gehitu padding eta konfiguratu ahalik eta zabalena izan dadin
+    //Eta horizontalki erdian egon dadin
+    //Saiatu leihoaren osagai guztiak pilatu ez daitezen
+    //Gehitu 2 botoi jokalariak aukeratu dezan mugitu egingo duen edo loseta salbatuko duen. (Erabili setAction funtzioa).
+    //eta kolorea aldatu hautatua den ala ez erakusteko.
+    //Marraztu loseten taula (karratuak) eta losetak (tile). Losetak eta taula GameModels-en dagoen egitura batean daude,
+    //GameViewModel-tik atzitzen dena; Gomendioa: TileView funtzioa erabili eta osatu.
+    //TileView-ren hasPlayer atributuarentzat konparatu posizio bakoitza state.playerPos-ekin honela:
+    /* TileView(
+                        tile = tile,
+                        hasPlayer = state.playerPos == Position(r, c),
+                        onClick = { vm.onTileSelected(Position(r, c)) }
+                    )*/
+    //Gehitu ur-mailaren progressbar-a, datu hori state.waterLevel-en gordetzen da.
+    //Kalkulatu aurrerapena: uneko ur maila / max maila (10)
+    //Gehitu mezu bat, jolasa amaitzean bakarrik ikusgai egongo dena
+    //Irabazi baduzu (state.win) jarri \"irabazi duzu\", bestela \"galdu duzu\" titleLarge moduan eta gaia aplikatuz.
+}
+
+
+
+
+
+
+
+@Composable
+fun TileView(tile: Tile, hasPlayer: Boolean, onClick: () -> Unit) {
+    //Ezarri loseta bakoitzak kolorea aldatzeko bere egoeraren arabera: TileState.NORMAL, TileState.FLOODED edo TileState.SUNK
+    //Sortu kasilla bakoitza 56.dp tamainarekin
+    //2.dp padding-a
+    //Bakarrik klikatu daiteke losetaren egoera TileState.SUNK ez bada
+    //Losetak jokalaria badu (hasPlayer), gehitu tximinoaren irudia
+    //Losetak altxorra badu, gehitu bananaren irudia
+
+}
+
+
+@Composable
+fun HelpScreen() {
+    /* Sortu help screen bat informazio ikonoaren bidez eskuragarri egongo dena
+        edukia hau izan dezake:
+        \"1. Bildu 4 altxorrak.\n\" +
+        \"2. Losetak urperatzea ekidin.\n\" +
+        \"3. Ihes egin ura gehiegi igo aurretik.\"
+     */
+    //eta atzera bueltatzeko botoi bat
+
+}
