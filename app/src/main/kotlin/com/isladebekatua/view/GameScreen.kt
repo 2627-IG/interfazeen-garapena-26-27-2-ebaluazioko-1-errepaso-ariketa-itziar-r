@@ -93,7 +93,7 @@ fun TileView(tile: Tile, hasPlayer: Boolean, onClick: () -> Unit) {
 
 
 @Composable
-fun HelpScreen() {
+fun HelpScreen(navController: NavController) {
     /* Sortu help screen bat informazio ikonoaren bidez eskuragarri egongo dena
         edukia hau izan dezake:
         \"1. Bildu 4 altxorrak.\n\" +
