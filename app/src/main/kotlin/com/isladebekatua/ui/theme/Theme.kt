@@ -18,7 +18,7 @@ val Blue500 = Color(0xFF2196F3)
 val Green500 = Color(0xFF4CAF50)
 val Yellow500 = Color(0xFFFFC107)
 val Red500 = Color(0xFFF44336)
-val LightGray = Color(0xFFF5F5F5)
+val LightGray = Color(0x95D0CACA)
 val DarkGray = Color(0xFF212121)
 
 // Light theme
