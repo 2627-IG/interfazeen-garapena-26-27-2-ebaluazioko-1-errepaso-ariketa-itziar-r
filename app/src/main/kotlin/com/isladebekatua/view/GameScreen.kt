@@ -35,7 +35,17 @@ fun GameTopBar(navController: NavController) {
 )*/
 
     TopAppBar(
-        title = { Text("Isla Debekatua") },
+        title = {
+            Text(
+                text = "Isla Debekatua",
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+        ),
         actions = {
             IconButton(onClick = {
                 navController.navigate("help") {
