@@ -1,19 +1,22 @@
 package com.isladebekatua.view
 
+import android.content.Intent
 import androidx.compose.runtime.*
 import androidx.compose.material3.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.isladebekatua.viewmodel.GameViewModel
 import com.isladebekatua.model.GameModels.GameState
 import com.isladebekatua.model.GameModels.Tile
-
+import com.isladebekatua.R
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GameScreen(state:GameState, vm: GameViewModel = viewModel()) {
+fun GameScreen(state: GameState, vm: GameViewModel = viewModel()) {
 
     GameBody(state, vm)
 
@@ -30,6 +33,40 @@ fun GameTopBar(navController: NavController) {
         titleContentColor = Color.White
 )
 )*/
+
+    TopAppBar(
+        title = { Text("Isla Debekatua") },
+        actions = {
+            IconButton(onClick = {
+                navController.navigate("help") {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }) {
+                Icon(
+                    painter = painterResource(R.drawable.info),
+                    contentDescription = "Help"
+                )
+            }
+            IconButton(onClick = {
+                navController.navigate("game") {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }) {
+                Icon(
+                    painter = painterResource(R.drawable.home),
+                    contentDescription = "Game"
+                )
+            }
+
+            ShareButton()
+
+        }
+    )
+
 }
 
 
@@ -75,11 +112,6 @@ fun GameBody(state: GameState, vm: GameViewModel) {
 }
 
 
-
-
-
-
-
 @Composable
 fun TileView(tile: Tile, hasPlayer: Boolean, onClick: () -> Unit) {
     //Ezarri loseta bakoitzak kolorea aldatzeko bere egoeraren arabera: TileState.NORMAL, TileState.FLOODED edo TileState.SUNK
@@ -102,4 +134,28 @@ fun HelpScreen(navController: NavController) {
      */
     //eta atzera bueltatzeko botoi bat
 
+}
+
+@Composable
+fun ShareButton() {
+    val context = LocalContext.current
+
+    IconButton(onClick = {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(
+                Intent.EXTRA_TEXT,
+                "Begira Isla Debekatuaren jokoa!"
+            )
+            putExtra(Intent.EXTRA_SUBJECT, "Isla Debekatua - Jokoa")
+        }
+        context.startActivity(
+            Intent.createChooser(shareIntent, "Jokoa partekatu")
+        )
+    }) {
+        Icon(
+            painter = painterResource(R.drawable.share),
+            contentDescription = "Game"
+        )
+    }
 }

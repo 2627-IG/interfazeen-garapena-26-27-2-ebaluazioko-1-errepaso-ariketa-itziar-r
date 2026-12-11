@@ -31,7 +31,8 @@ private val LightColorScheme = lightColorScheme(
     background = LightGray,
     surface = Color.White,
     onBackground = DarkGray,
-    onSurface = DarkGray
+    onSurface = DarkGray,
+    containerColor = berdea
 )
 
 // ---------- TIPOGRAFIAK ----------
