@@ -1,17 +1,25 @@
 package com.isladebekatua.view
 
 import android.content.Intent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.*
 import androidx.compose.material3.*
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.isladebekatua.viewmodel.GameViewModel
 import com.isladebekatua.model.GameModels.GameState
 import com.isladebekatua.model.GameModels.Tile
 import com.isladebekatua.R
+import com.isladebekatua.model.GameModels
+import com.isladebekatua.model.GameModels.ActionMode
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,12 +91,15 @@ fun GameTopBar(navController: NavController) {
 @Composable
 fun GameBottomBar(state: GameState) {
     BottomAppBar(
-        containerColor = Color(0xFF81C784) //TO DO: Aldatu kolorea gure gaia kontuan hartuta pertsonalizatutako baten alde
+        containerColor = MaterialTheme.colorScheme.primary//TO DO: Aldatu kolorea gure gaia kontuan hartuta pertsonalizatutako baten alde
     ) {
-
         //TO DO: Gehitu altxorren kontagailua eta ur-mailaren kontagailua, viewModel-ean kalkulatzen dena;
         //gehitu modifier bat 8.dp paddingarekin
-
+        Text(
+            "Altxorrak: ${state.treasuresCollected}   Ura: ${state.waterLevel}",
+            modifier = Modifier.padding(8.dp),
+            color = MaterialTheme.colorScheme.onPrimary
+        )
     }
 }
 
@@ -97,6 +108,12 @@ fun RestartButton(vm: GameViewModel) {
     //TO DO: Sortu floating action button-a (gehitu ikono bat) eta egin jokoak berrabiaraztea gainean klik egiterakoan,
     // gogoratu funtzionalitate hori jadanik programatuta dagoela.
 
+    FloatingActionButton(onClick = { vm.restart() }) {
+        Icon(
+            painter = painterResource(R.drawable.rounded_360_24),
+            contentDescription = "Restart"
+        )
+    }
 }
 
 @Composable
@@ -119,6 +136,25 @@ fun GameBody(state: GameState, vm: GameViewModel) {
     //Kalkulatu aurrerapena: uneko ur maila / max maila (10)
     //Gehitu mezu bat, jolasa amaitzean bakarrik ikusgai egongo dena
     //Irabazi baduzu (state.win) jarri \"irabazi duzu\", bestela \"galdu duzu\" titleLarge moduan eta gaia aplikatuz.
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        ActionSelector(state.actionMode, vm)
+
+        state.board.forEachIndexed { r, row ->
+            Row {
+                row.forEachIndexed { c, tile ->
+                    TileView(
+                        tile = tile,
+                        hasPlayer = state.playerPos == GameModels.Position(r, c),
+                        onClick = { vm.onTileSelected(GameModels.Position(r,c)) }
+                    )
+                }
+            }
+        }
+    }
 }
 
 
@@ -167,5 +203,44 @@ fun ShareButton() {
             painter = painterResource(R.drawable.share),
             contentDescription = "Game"
         )
+    }
+}
+
+@Composable
+fun ActionSelector(actionMode: ActionMode, vm: GameViewModel) {
+    Row{
+        Button(
+            onClick = { vm.setAction(ActionMode.MOVE) },
+            colors = ButtonDefaults.buttonColors(
+                containerColor =
+                    if (actionMode == ActionMode.MOVE) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.background
+            ),
+            modifier = Modifier.padding(8.dp)
+        ) {
+            Text(
+                text = "Mugitu",
+                color =
+                    if (actionMode == ActionMode.MOVE) MaterialTheme.colorScheme.onPrimary
+                    else MaterialTheme.colorScheme.onBackground)
+
+        }
+
+        Button(
+            onClick = { vm.setAction(ActionMode.SHORE_UP) },
+            colors = ButtonDefaults.buttonColors(
+                containerColor =
+                    if (actionMode == ActionMode.SHORE_UP) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.background
+            ),
+            modifier = Modifier.padding(8.dp)
+        ) {
+            Text(
+                text = "Salbatu",
+                color =
+                    if (actionMode == ActionMode.SHORE_UP) MaterialTheme.colorScheme.onPrimary
+                    else MaterialTheme.colorScheme.onBackground)
+
+        }
     }
 }
